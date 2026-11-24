@@ -33,7 +33,8 @@ INSTALLED_APPS = [
     "corsheaders",
     "drf_spectacular",
     # Project apps are added here as we create them in the next steps
-    "apps.core"
+    "apps.core",
+    "apps.services",
 ]
 
 MIDDLEWARE = [
