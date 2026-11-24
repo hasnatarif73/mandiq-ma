@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     # Project apps are added here as we create them in the next steps
     "apps.core",
     "apps.services",
+    "apps.portfolio",
 ]
 
 MIDDLEWARE = [
