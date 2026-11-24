@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  /* Headlines: Lora bold, as specified in the brand pack */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-bold tracking-tight;
+  }
+
+  /* Visible keyboard focus. Dark gold on light backgrounds... */
+  :focus-visible {
+    outline: 2px solid theme('colors.gold.dark');
+    outline-offset: 3px;
+  }
+
+  /* ...and bright gold on dark ones. Add class "surface-dark" to dark sections. */
+  .surface-dark :focus-visible {
+    outline-color: theme('colors.gold.DEFAULT');
+  }
+
+  /* Respect people who turn animations off in their operating system */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
