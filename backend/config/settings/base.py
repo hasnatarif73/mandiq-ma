@@ -21,6 +21,9 @@ DEBUG = env.bool("DJANGO_DEBUG", default=False)
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[])
 ADMIN_URL = env("DJANGO_ADMIN_URL", default="admin/")
 
+# Public address of the website (no trailing slash). Used in sitemap.xml and robots.txt.
+SITE_URL = env("SITE_URL", default="http://localhost:5173").rstrip("/")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
