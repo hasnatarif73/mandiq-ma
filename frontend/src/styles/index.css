@@ -29,8 +29,12 @@
   .surface-dark :focus-visible {
     outline-color: theme('colors.gold.DEFAULT');
   }
-
+/* Anchor targets stop below the sticky navbar */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
   /* Respect people who turn animations off in their operating system */
+  
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
