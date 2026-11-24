@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "apps.services",
     "apps.portfolio",
     "apps.team",
+    "apps.contact",
 ]
 
 MIDDLEWARE = [
@@ -84,6 +85,30 @@ DATABASES = {
     }
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# ------------------------------------------------------------- Caches
+# "default" is per-process memory. "throttle" is a PostgreSQL table, so the
+# contact rate limit is shared by every Gunicorn worker.
+CACHES = {
+    "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
+    "throttle": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "throttle_cache",
+    },
+}
+
+# -------------------------------------------------------------- Email
+# Everything comes from environment variables. If CONTACT_NOTIFY_EMAIL is
+# empty, no notification email is attempted at all.
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = env("EMAIL_HOST", default="")
+EMAIL_PORT = env.int("EMAIL_PORT", default=587)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
+EMAIL_TIMEOUT = 10  # seconds, so a slow mail server cannot hang a request
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER or "webmaster@localhost")
+CONTACT_NOTIFY_EMAIL = env("CONTACT_NOTIFY_EMAIL", default="")
 
 # ------------------------------------------------- Password validation
 AUTH_PASSWORD_VALIDATORS = [

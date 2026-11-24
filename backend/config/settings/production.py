@@ -23,3 +23,9 @@ STORAGES = {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"
     },
 }
+
+# Nginx sits in front of Gunicorn and adds the visitor's real IP to the
+# X-Forwarded-For header. Telling DRF there is exactly one proxy makes the
+# rate limit use that real IP. Without it, every visitor would look like
+# Nginx and share one limit. We configure Nginx to match in Phase 7.
+REST_FRAMEWORK = {**REST_FRAMEWORK, "NUM_PROXIES": 1}  # noqa: F405
