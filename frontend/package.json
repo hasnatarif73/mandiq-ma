@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "check:api": "node scripts/integration-check.mjs",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
