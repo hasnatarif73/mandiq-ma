@@ -4,11 +4,62 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0A0A0A" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <title>MANDIQ.MA | Marketing Agency in Narowal</title>
+
+    <!-- Static defaults for crawlers and link previews that do not run JavaScript.
+         React (Seo.jsx) removes the data-static-seo tags and sets per-page ones. -->
     <meta
+      data-static-seo
       name="description"
       content="MANDIQ.MA is a marketing agency based in Narowal, Pakistan. We help businesses grow through social media, content, strategy and advertising."
     />
-    <title>MANDIQ.MA | Marketing Agency in Narowal</title>
+    <meta data-static-seo property="og:type" content="website" />
+    <meta data-static-seo property="og:site_name" content="MANDIQ.MA" />
+    <meta data-static-seo property="og:title" content="MANDIQ.MA | Marketing Agency in Narowal" />
+    <meta
+      data-static-seo
+      property="og:description"
+      content="MANDIQ.MA is a marketing agency based in Narowal, Pakistan. We help businesses grow through social media, content, strategy and advertising."
+    />
+    <meta data-static-seo property="og:url" content="%VITE_SITE_URL%/" />
+    <meta data-static-seo property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta data-static-seo property="og:image:width" content="1200" />
+    <meta data-static-seo property="og:image:height" content="630" />
+    <meta data-static-seo property="og:image:alt" content="MANDIQ.MA Marketing Agency logo" />
+    <meta data-static-seo name="twitter:card" content="summary_large_image" />
+    <meta data-static-seo name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
+
+    <!-- Business details from the client's information pack -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "MANDIQ.MA",
+        "description": "Marketing agency in Narowal, Pakistan.",
+        "url": "%VITE_SITE_URL%/",
+        "telephone": "+92 371 5613798",
+        "email": "mandiq.ma@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2nd Floor, Building Opposite Rangers Headquarters, Rehmat Colony, Shakargarh Road",
+          "addressLocality": "Narowal",
+          "addressCountry": "PK"
+        },
+        "openingHours": "Mo-Fr 10:00-18:00",
+        "sameAs": [
+          "https://instagram.com/mandiq.ma",
+          "https://linkedin.com/company/mandiq",
+          "https://tiktok.com/@mandiq7",
+          "https://www.facebook.com/share/19bUGuVHC3/"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

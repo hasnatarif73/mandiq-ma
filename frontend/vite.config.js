@@ -5,7 +5,13 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   plugins: [react()],
   server: {
+    host: '0.0.0.0',
     port: 5173,
+    // Allow the temporary ngrok hostname
+    allowedHosts: [
+      'voyage-climate-vitality.ngrok-free.dev',
+    ],
+
     // In development, the browser talks only to Vite. Requests for the API
     // and uploaded images are forwarded to Django, so CORS is not involved.
     proxy: {
