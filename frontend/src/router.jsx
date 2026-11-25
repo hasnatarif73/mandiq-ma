@@ -5,6 +5,8 @@ import MainLayout from './layouts/MainLayout'
 import ErrorPage from './pages/ErrorPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PlaceholderPage from './pages/PlaceholderPage'
+import AboutPage from './pages/AboutPage'
+import ServicesPage from './pages/ServicesPage'
 
 export const router = createBrowserRouter([
   {
@@ -18,8 +20,8 @@ export const router = createBrowserRouter([
           {
             index: true, element: <HomePage /> ,
           },
-          { path: 'about', element: <PlaceholderPage title="About us" step="4.5" /> },
-          { path: 'services', element: <PlaceholderPage title="Services" step="4.5" /> },
+          { path: 'about', element: <AboutPage /> },
+          { path: 'services', element: <ServicesPage /> },
           { path: 'work', element: <PlaceholderPage title="Our work" step="4.6" /> },
           { path: 'leadership', element: <PlaceholderPage title="Leadership" step="4.6" /> },
           { path: 'contact', element: <PlaceholderPage title="Contact" step="4.7" /> },
