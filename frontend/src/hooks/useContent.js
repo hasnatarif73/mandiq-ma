@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import {
   getLegalPage,
   getPortfolio,
@@ -14,6 +14,10 @@ export const useSiteSettings = () => useQuery({ queryKey: ['site-settings'], que
 export const useServices = () => useQuery({ queryKey: ['services'], queryFn: getServices })
 export const useTeam = () => useQuery({ queryKey: ['team'], queryFn: getTeam })
 export const usePortfolio = (params = {}) =>
-  useQuery({ queryKey: ['portfolio', params], queryFn: () => getPortfolio(params) })
+  useQuery({
+    queryKey: ['portfolio', params],
+    queryFn: () => getPortfolio(params),
+    placeholderData: keepPreviousData, // show the old list until the new one arrives
+  })
 export const useLegalPage = (slug) =>
   useQuery({ queryKey: ['legal', slug], queryFn: () => getLegalPage(slug) })

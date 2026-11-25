@@ -2,7 +2,7 @@ import { Card } from './ui'
 import { useSurface } from '../context/SurfaceContext'
 import { cn } from '../utils/cn'
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, detailed = false }) {
   const dark = useSurface() === 'dark'
   const ongoing = project.status === 'ongoing'
 
@@ -42,6 +42,11 @@ export default function ProjectCard({ project }) {
       <h3 className="mt-4 text-xl sm:text-2xl">{project.title}</h3>
       <p className={cn('mt-1 text-sm', dark ? 'text-cream/60' : 'text-ink/60')}>{project.client_label}</p>
       <p className={cn('mt-4 leading-relaxed', dark ? 'text-cream/80' : 'text-ink/75')}>{project.summary}</p>
+        {detailed && project.details && (
+            <p className={cn('mt-4 border-t pt-4 text-sm leading-relaxed', dark ? 'border-cream/15 text-cream/70' : 'border-ink/15 text-ink/70')}>
+                {project.details}
+            </p>
+      )}
     </Card>
   )
 }

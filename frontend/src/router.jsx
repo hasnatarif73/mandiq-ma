@@ -7,6 +7,8 @@ import NotFoundPage from './pages/NotFoundPage'
 import PlaceholderPage from './pages/PlaceholderPage'
 import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
+import LeadershipPage from './pages/LeadershipPage'
+import WorkPage from './pages/WorkPage'
 
 export const router = createBrowserRouter([
   {
@@ -22,8 +24,8 @@ export const router = createBrowserRouter([
           },
           { path: 'about', element: <AboutPage /> },
           { path: 'services', element: <ServicesPage /> },
-          { path: 'work', element: <PlaceholderPage title="Our work" step="4.6" /> },
-          { path: 'leadership', element: <PlaceholderPage title="Leadership" step="4.6" /> },
+          { path: 'work', element: <WorkPage /> },
+          { path: 'leadership', element: <LeadershipPage /> },
           { path: 'contact', element: <PlaceholderPage title="Contact" step="4.7" /> },
           { path: 'privacy-policy', element: <PlaceholderPage title="Privacy Policy" step="4.7" /> },
           { path: 'terms', element: <PlaceholderPage title="Terms and Conditions" step="4.7" /> },
