@@ -4,11 +4,13 @@ import HomePage from './pages/HomePage'
 import MainLayout from './layouts/MainLayout'
 import ErrorPage from './pages/ErrorPage'
 import NotFoundPage from './pages/NotFoundPage'
-import PlaceholderPage from './pages/PlaceholderPage'
+// import PlaceholderPage from './pages/PlaceholderPage'
 import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
 import LeadershipPage from './pages/LeadershipPage'
 import WorkPage from './pages/WorkPage'
+import ContactPage from './pages/ContactPage'
+import LegalDocPage from './pages/LegalDocPage'
 
 export const router = createBrowserRouter([
   {
@@ -26,10 +28,16 @@ export const router = createBrowserRouter([
           { path: 'services', element: <ServicesPage /> },
           { path: 'work', element: <WorkPage /> },
           { path: 'leadership', element: <LeadershipPage /> },
-          { path: 'contact', element: <PlaceholderPage title="Contact" step="4.7" /> },
-          { path: 'privacy-policy', element: <PlaceholderPage title="Privacy Policy" step="4.7" /> },
-          { path: 'terms', element: <PlaceholderPage title="Terms and Conditions" step="4.7" /> },
-          { path: '*', element: <NotFoundPage /> },
+          
+          { path: 'contact', element: <ContactPage /> },
+          {
+            path: 'privacy-policy',
+            element: <LegalDocPage slug="privacy-policy" fallbackTitle="Privacy Policy" />,
+          },
+          {
+            path: 'terms',
+            element: <LegalDocPage slug="terms" fallbackTitle="Terms and Conditions" />,
+          },
         ],
       },
     ],
