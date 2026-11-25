@@ -30,3 +30,6 @@ export const FALLBACK_SETTINGS = {
   tiktok_url: 'https://tiktok.com/@mandiq7',
   facebook_url: 'https://www.facebook.com/share/19bUGuVHC3/',
 }
+// The six-step approach, from the client's information pack.
+// Names only: the PDF gives no explanation for the steps, so none is invented here.
+export const APPROACH_STEPS = ['Market', 'Amplify', 'Narrate', 'Design', 'Ignite', 'Quantify']

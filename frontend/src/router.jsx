@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom'
-import ApiCheck from './components/ApiCheck'
+// import ApiCheck from './components/ApiCheck'
+import HomePage from './pages/HomePage'
 import MainLayout from './layouts/MainLayout'
 import ErrorPage from './pages/ErrorPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -15,12 +16,7 @@ export const router = createBrowserRouter([
         errorElement: <ErrorPage />,
         children: [
           {
-            index: true,
-            element: (
-              <PlaceholderPage title="Home" step="4.4">
-                <ApiCheck />
-              </PlaceholderPage>
-            ),
+            index: true, element: <HomePage /> ,
           },
           { path: 'about', element: <PlaceholderPage title="About us" step="4.5" /> },
           { path: 'services', element: <PlaceholderPage title="Services" step="4.5" /> },
