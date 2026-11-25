@@ -1,6 +1,7 @@
 import { Card } from './ui'
 import { useSurface } from '../context/SurfaceContext'
 import { cn } from '../utils/cn'
+import { mediaUrl } from '../utils/media'
 
 export default function ProjectCard({ project, detailed = false }) {
   const dark = useSurface() === 'dark'
@@ -10,7 +11,7 @@ export default function ProjectCard({ project, detailed = false }) {
     <Card as="article" className="flex h-full flex-col">
       {project.cover_image ? (
         <img
-          src={project.cover_image}
+          src={mediaUrl(project.cover_image)}
           alt={project.cover_image_alt}
           loading="lazy"
           className="aspect-[16/10] w-full object-cover"

@@ -32,7 +32,7 @@ function MemberProfile({ member }) {
       <div>
         {member.photo ? (
           <img
-            src={member.photo}
+            src={mediaUrl(member.photo)}
             alt={member.photo_alt}
             loading="lazy"
             className="aspect-[4/5] w-full object-cover"
