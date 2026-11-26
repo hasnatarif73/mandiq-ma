@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+**/node_modules
+**/__pycache__
+**/*.pyc
+backend/.venv
+backend/media
+backend/staticfiles
+backend/.pytest_cache
+frontend/dist
+frontend/e2e
+frontend/playwright-report
+frontend/test-results
