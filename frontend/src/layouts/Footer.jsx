@@ -3,6 +3,7 @@ import { Button, Container, Logo } from '../components/ui'
 import { SurfaceContext } from '../context/SurfaceContext'
 import { useSiteSettings } from '../hooks/useContent'
 import { FALLBACK_SETTINGS, LEGAL_LINKS, NAV_LINKS } from '../utils/constants'
+const CURRENT_YEAR = new Date().getFullYear()
 
 const columnTitle = 'font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold'
 const footerLink = 'text-cream/80 transition-colors hover:text-gold'
@@ -93,7 +94,7 @@ export default function Footer() {
 
         <div className="border-t border-cream/10">
           <Container className="flex flex-col gap-3 py-6 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {new Date().getFullYear()} {s.company_name}. All rights reserved.</p>
+            <p>&copy; {CURRENT_YEAR} {s.company_name}. All rights reserved.</p>
             <ul className="flex gap-6">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.to}>
