@@ -1,10 +1,9 @@
-import { useRouteError } from 'react-router-dom'
-import { Button, Em, Heading, Section } from '../components/ui'
-import Seo from '../components/seo/Seo'
-
+import { isRouteErrorResponse, useRouteError } from 'react-router-dom'
+import NotFoundPage from './NotFoundPage'
 /** Shown when a page crashes. React Router passes us the error. */
 export default function ErrorPage() {
   const error = useRouteError()
+  if (isRouteErrorResponse(error) && error.status === 404) return <NotFoundPage />
   console.error(error) // visible in the browser console and in any error monitoring we add later
 
   return (
