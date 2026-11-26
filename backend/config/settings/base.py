@@ -162,7 +162,7 @@ REST_FRAMEWORK = {
         "rest_framework.throttling.AnonRateThrottle",
     ],
     "DEFAULT_THROTTLE_RATES": {
-        "anon": "300/hour",
+        "anon": "1200/hour",
         "contact": "5/hour",
     },
 }
