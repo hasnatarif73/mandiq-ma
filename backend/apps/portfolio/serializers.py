@@ -18,7 +18,6 @@ class PortfolioProjectSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = fields
 
-   
-def get_client_name(self, obj) -> str | None:
-    # The real name leaves the server only when the client approved it.
-    return obj.client_name if obj.is_client_named else None
+    def get_client_name(self, obj):
+        # The real name leaves the server only when the client approved it.
+        return obj.client_name if obj.is_client_named else None
