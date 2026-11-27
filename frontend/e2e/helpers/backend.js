@@ -13,7 +13,16 @@ const PYTHON =
     ? path.join(BACKEND, '.venv', 'Scripts', 'python.exe')
     : path.join(BACKEND, '.venv', 'bin', 'python')
 
+// E2E_DOCKER=1 runs the database commands inside the Docker backend container,
+// so the tests see the Docker database instead of your local development one.
 function django(code) {
+  if (process.env.E2E_DOCKER) {
+    return execFileSync(
+      'docker',
+      ['compose', '--env-file', '.env.docker', 'exec', '-T', 'backend', 'python', 'manage.py', 'shell', '-c', code],
+      { cwd: ROOT, encoding: 'utf8' },
+    ).trim()
+  }
   if (!existsSync(PYTHON)) throw new Error(`Python not found at ${PYTHON}. Is backend/.venv created?`)
   return execFileSync(PYTHON, ['manage.py', 'shell', '-c', code], {
     cwd: BACKEND,
@@ -21,9 +30,9 @@ function django(code) {
   }).trim()
 }
 
-/** The admin address from the root .env, e.g. "/admin/" (it is not necessarily the default). */
+/** The admin address from the matching env file, e.g. "/admin/". */
 export function adminPath() {
-  const file = path.join(ROOT, '.env')
+  const file = path.join(ROOT, process.env.E2E_DOCKER ? '.env.docker' : '.env')
   let value = 'admin/'
   if (existsSync(file)) {
     const line = readFileSync(file, 'utf8')
@@ -57,7 +66,6 @@ export function createMessage(name) {
   )
 }
 
-/** Deletes every test message. Only names starting with "E2E" are touched. */
 /** Deletes test messages whose name starts with the given prefix, and nothing else. */
 export function deleteE2eMessages(prefix) {
   if (!prefix || !prefix.startsWith('E2E')) throw new Error('Refusing to delete: prefix must start with E2E')

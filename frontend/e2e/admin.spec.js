@@ -7,7 +7,9 @@ test.beforeEach(({ page }) => test.skip(page.viewportSize().width < 1024, 'admin
 test.afterAll(() => deleteE2eMessages('E2EA'))
 
 // The admin is served by Django itself, not by the Vite dev server
-const ADMIN = `http://127.0.0.1:8000${adminPath()}`
+// Docker stack: the admin is behind Nginx on the same address as the site.
+// Dev servers: the admin is served by Django directly, not by Vite.
+const ADMIN = `${process.env.E2E_BASE_URL || 'http://127.0.0.1:8000'}${adminPath()}`
 const USER = process.env.E2E_ADMIN_USER
 const PASSWORD = process.env.E2E_ADMIN_PASSWORD
 const needsAccount = () => test.skip(!USER || !PASSWORD, 'set E2E_ADMIN_USER and E2E_ADMIN_PASSWORD to run this test')

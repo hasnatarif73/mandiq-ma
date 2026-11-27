@@ -32,7 +32,13 @@ export default function ProjectCard({ project, detailed = false }) {
         <span
           className={cn(
             'border px-2 py-1',
-            ongoing ? 'border-gold text-gold' : dark ? 'border-cream/30 text-cream/70' : 'border-ink/30 text-ink/70',
+             ongoing
+                ? dark
+                  ? 'border-gold text-cream'
+                  : 'border-gold text-[#765512]'
+                : dark
+                  ? 'border-cream/30 text-cream/70'
+                  : 'border-ink/30 text-ink/70',
           )}
         >
           {project.status_display}

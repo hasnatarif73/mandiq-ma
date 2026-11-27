@@ -14,4 +14,5 @@ FROM nginx:1.27-alpine
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY nginx/proxy.conf /etc/nginx/snippets/proxy.conf
+COPY nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
 EXPOSE 80
