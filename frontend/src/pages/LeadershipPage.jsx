@@ -4,6 +4,7 @@ import PageHeader from '../components/sections/PageHeader'
 import Seo from '../components/seo/Seo'
 import { Card, Em, Heading, Reveal, Section, Skeleton } from '../components/ui'
 import { useTeam } from '../hooks/useContent'
+import { mediaUrl } from '../utils/media'
 
 function CredentialList({ title, items }) {
   if (items.length === 0) return null
