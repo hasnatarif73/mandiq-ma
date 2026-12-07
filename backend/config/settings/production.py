@@ -46,3 +46,10 @@ SPECTACULAR_SETTINGS = {
     **SPECTACULAR_SETTINGS,  # noqa: F405
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],
 }
+# Uploaded images (project photos, CEO photo) live on Cloudinary, because Render's
+# free disk is erased on every redeploy. Only active when CLOUDINARY_URL is set.
+# The package reads CLOUDINARY_URL from the environment by itself.
+if env("CLOUDINARY_URL", default=""):  # noqa: F405
+    # Added after django.contrib.staticfiles: correct for media-only use
+    INSTALLED_APPS += ["cloudinary_storage", "cloudinary"]  # noqa: F405
+    STORAGES["default"] = {"BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage"}  # noqa: F405

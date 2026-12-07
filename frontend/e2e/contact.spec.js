@@ -4,7 +4,6 @@ import { deleteE2eMessages, messagesNamed, resetThrottle } from './helpers/backe
 // The tests share one database and one rate limit, so they run one after another per screen size
 test.describe.configure({ mode: 'serial' })
 test.setTimeout(60000)
-
 test.beforeEach(() => resetThrottle())
 test.afterAll(() => deleteE2eMessages('E2EC'))
 

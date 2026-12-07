@@ -27,6 +27,8 @@ services:
         value: config.settings.production
       - key: DJANGO_DEBUG
         value: "False"
+      - key: CLOUDINARY_URL
+        sync: false                                # cloudinary://KEY:SECRET@CLOUD_NAME, from your Cloudinary dashboard
       - key: DJANGO_SECRET_KEY
         generateValue: true                        # random, never committed
       - key: DATABASE_URL
