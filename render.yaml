@@ -2,7 +2,8 @@
 # Free-plan Blueprint for MANDIQ.MA: Django API + React static site + Postgres.
 # Names are fixed because the URLs below are built from them. If Render reports
 # a name is taken, it adds a suffix: then update the three URL values.
-
+# TEMPORARY: the app now uses Neon (see DATABASE_URL below). Delete this whole
+# section, and the database in the dashboard, once Neon is verified.
 databases:
   - name: mandiq-db            # free Postgres: 1 GB, no backups, expires after 30 days
     databaseName: mandiq_db
@@ -32,9 +33,7 @@ services:
       - key: DJANGO_SECRET_KEY
         generateValue: true                        # random, never committed
       - key: DATABASE_URL
-        fromDatabase:
-          name: mandiq-db
-          property: connectionString
+        sync: false                                # Neon connection string, pasted in the Render dashboard
       - key: DJANGO_ALLOWED_HOSTS
         value: mandiq-api.onrender.com
       - key: CORS_ALLOWED_ORIGINS                  # only the deployed frontend
@@ -48,7 +47,7 @@ services:
       - key: NUM_PROXIES
         value: "1"                                 # verify after deploy (see DEPLOYMENT.md)
       - key: RUN_SEED
-        value: "false"                              # load PDF content on first deploy, then set "false"
+        value: "true"                              # load PDF content on first deploy, then set "false"
       - key: DJANGO_ADMIN_URL
         sync: false                                # you choose, e.g. manage-k7x2/ (keep trailing slash)
       - key: DJANGO_SUPERUSER_USERNAME
