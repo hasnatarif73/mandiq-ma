@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Free-plan Blueprint for MANDIQ.MA: Django API + React static site + Postgres.
+# Names are fixed because the URLs below are built from them. If Render reports
+# a name is taken, it adds a suffix: then update the three URL values.
+
+databases:
+  - name: mandiq-db            # free Postgres: 1 GB, no backups, expires after 30 days
+    databaseName: mandiq_db
+    user: mandiq_user
+    plan: free
+
+services:
+  # ---------------------------------------------------------- Django API
+  - type: web
+    name: mandiq-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: ./build.sh                       # installs, collectstatic, migrate (see build.sh)
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60 --access-logfile -
+    healthCheckPath: /api/v1/health/               # also checks the database
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8                              # full version; change if Render rejects it
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true                        # random, never committed
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mandiq-db
+          property: connectionString
+      - key: DJANGO_ALLOWED_HOSTS
+        value: mandiq-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS                  # only the deployed frontend
+        value: https://mandiq-web.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS                  # the admin is served from the API address
+        value: https://mandiq-api.onrender.com
+      - key: SITE_URL                              # used in sitemap.xml and robots.txt
+        value: https://mandiq-web.onrender.com
+      - key: SECURE_HSTS_SECONDS
+        value: "3600"                              # raise to 31536000 once HTTPS is confirmed
+      - key: NUM_PROXIES
+        value: "1"                                 # verify after deploy (see DEPLOYMENT.md)
+      - key: RUN_SEED
+        value: "true"                              # load PDF content on first deploy, then set "false"
+      - key: DJANGO_ADMIN_URL
+        sync: false                                # you choose, e.g. manage-k7x2/ (keep trailing slash)
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false                                # 12+ characters, unique to this site
+
+  # ------------------------------------------------------- React frontend
+  - type: web
+    name: mandiq-web
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_URL                          # baked into the build
+        value: https://mandiq-api.onrender.com
+      - key: VITE_SITE_URL
+        value: https://mandiq-web.onrender.com
+    routes:
+      - type: rewrite                              # single-page app: every path serves index.html
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*                            # hashed filenames, safe to cache for a year
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
