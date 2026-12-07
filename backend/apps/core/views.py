@@ -51,14 +51,19 @@ class HealthView(APIView):
         },
     )
     def get(self, request):
-        try:
-            with connection.cursor() as cursor:
-                cursor.execute("SELECT 1")
-        except Exception:
-            # Details go to the server log only, never to the public response
-            logger.exception("Health check failed: database unreachable")
-            return Response(
-                {"status": "error", "database": "unreachable"},
-                status=status.HTTP_503_SERVICE_UNAVAILABLE,
-            )
-        return Response({"status": "ok", "database": "ok"})
+        # Neon may be waking up, or may have dropped an idle connection. Retry once on a
+        # fresh connection before reporting a failure, so one slow start is not an outage.
+        for attempt in (1, 2):
+            try:
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT 1")
+                return Response({"status": "ok", "database": "ok"})
+            except Exception:
+                connection.close()  # discard the stale connection
+                if attempt == 2:
+                    # Details go to the server log only, never to the public response
+                    logger.exception("Health check failed: database unreachable")
+        return Response(
+            {"status": "error", "database": "unreachable"},
+            status=status.HTTP_503_SERVICE_UNAVAILABLE,
+        )

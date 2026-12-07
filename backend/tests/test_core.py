@@ -5,7 +5,7 @@ import pytest
 from django.core.exceptions import PermissionDenied
 from django.db import IntegrityError, transaction
 from django.urls import reverse
-
+from unittest.mock import MagicMock
 from apps.core.models import LegalPage, SiteSettings
 
 
@@ -23,6 +23,14 @@ def test_health_reports_503_without_leaking_details(api_client):
     assert response.status_code == 503
     assert response.json()["status"] == "error"
     assert "secret-db-host" not in response.content.decode()
+
+def test_health_survives_one_dropped_connection(api_client):
+    # First attempt fails (as a connection dropped by a paused database would), second works
+    with patch("apps.core.views.connection") as fake_connection:
+        fake_connection.cursor.side_effect = [Exception("connection dropped"), MagicMock()]
+        response = api_client.get(reverse("health"))
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "database": "ok"}
 
 
 # ----------------------------------------------------------- site settings
