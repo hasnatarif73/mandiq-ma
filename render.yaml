@@ -4,11 +4,11 @@
 # a name is taken, it adds a suffix: then update the three URL values.
 # TEMPORARY: the app now uses Neon (see DATABASE_URL below). Delete this whole
 # section, and the database in the dashboard, once Neon is verified.
-databases:
-  - name: mandiq-db            # free Postgres: 1 GB, no backups, expires after 30 days
-    databaseName: mandiq_db
-    user: mandiq_user
-    plan: free
+# databases:
+#   - name: mandiq-db            # free Postgres: 1 GB, no backups, expires after 30 days
+#     databaseName: mandiq_db
+#     user: mandiq_user
+#     plan: free
 
 services:
   # ---------------------------------------------------------- Django API
