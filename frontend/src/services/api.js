@@ -4,11 +4,11 @@ import axios from 'axios'
 // production Nginx does. No secrets and no cookies are involved, because the
 // public API is anonymous.
 export const api = axios.create({
-  baseURL: '/api/v1',
-  timeout: 15000,
+  // Empty in development (Vite proxies /api). On Render it is the API's https address.
+  baseURL: `${(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')}/api/v1`,
+  timeout: 60000,
   headers: { Accept: 'application/json' },
 })
-
 const GENERIC = 'Something went wrong. Please try again.'
 
 /**

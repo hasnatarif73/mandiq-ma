@@ -3,6 +3,13 @@ from .base import *  # noqa: F401,F403
 from .checks import validate_production_settings
 
 DEBUG = False
+# Render sets this automatically to the service's public hostname
+_render_host = env("RENDER_EXTERNAL_HOSTNAME", default="")  # noqa: F405
+if _render_host and _render_host not in ALLOWED_HOSTS:  # noqa: F405
+    ALLOWED_HOSTS.append(_render_host)  # noqa: F405
+
+# Render's health checks must not be bounced by the HTTPS redirect
+SECURE_REDIRECT_EXEMPT = [r"^api/v1/health/$"]
 
 # Refuse to start with a placeholder secret key or an unsafe host list
 validate_production_settings(SECRET_KEY, ALLOWED_HOSTS)  # noqa: F405
@@ -32,7 +39,7 @@ STORAGES = {
 
 # Exactly one proxy (Nginx) sits in front of Gunicorn, so the rate limit uses
 # the real visitor IP from X-Forwarded-For.
-REST_FRAMEWORK = {**REST_FRAMEWORK, "NUM_PROXIES": 1}  # noqa: F405
+REST_FRAMEWORK = {**REST_FRAMEWORK, "NUM_PROXIES": env.int("NUM_PROXIES", default=1)}  # noqa: F405
 
 # The API documentation is for the team, not the public
 SPECTACULAR_SETTINGS = {
