@@ -46,7 +46,7 @@ services:
       - key: NUM_PROXIES
         value: "1"                                 # verify after deploy (see DEPLOYMENT.md)
       - key: RUN_SEED
-        value: "true"                              # load PDF content on first deploy, then set "false"
+        value: "false"                              # load PDF content on first deploy, then set "false"
       - key: DJANGO_ADMIN_URL
         sync: false                                # you choose, e.g. manage-k7x2/ (keep trailing slash)
       - key: DJANGO_SUPERUSER_USERNAME
